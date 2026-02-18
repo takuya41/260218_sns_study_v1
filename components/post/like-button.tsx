@@ -2,6 +2,7 @@
 
 import { toggleLike } from '@/actions/like'
 import { useOptimistic, startTransition } from 'react'
+import { Heart } from 'lucide-react'
 
 type LikeButtonProps = {
   postId: string
@@ -31,14 +32,19 @@ export default function LikeButton({ postId, initialLikes, initialLiked, userId 
   return (
     <button
       onClick={handleLike}
-      className={`flex items-center space-x-2 px-4 py-2 rounded-full transition-colors ${
-        optimisticState.liked
-          ? 'text-red-500 bg-red-50 hover:bg-red-100'
-          : 'text-gray-500 hover:bg-gray-100'
+      className={`group flex items-center space-x-2 transition-colors ${
+        optimisticState.liked ? 'text-pink-600' : 'text-gray-500 hover:text-pink-600'
       }`}
     >
-      <span className="text-xl">{optimisticState.liked ? '❤️' : '🤍'}</span>
-      <span className="font-medium">{optimisticState.likes}</span>
+      <div className={`p-2 rounded-full group-hover:bg-pink-50/10 transition-colors`}>
+        <Heart
+          size={18}
+          className={optimisticState.liked ? 'fill-current' : ''}
+        />
+      </div>
+      <span className="text-sm tabular-nums">
+        {optimisticState.likes > 0 && optimisticState.likes}
+      </span>
     </button>
   )
 }
